@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oye Rosogolla!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #fbf8f0;
+    --lavender: #e9e0f0;
+    --purple: #80658f;
+    --dark-purple: #51405e;
+    --ink: #423b43;
+    --pink: #f2dce4;
+    --tape: #e8d5c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #e9e1e9;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* OPENING PAGE */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+}
+
+.opening-card {
+    width: min(540px, 100%);
+    background: var(--paper);
+    padding: 42px 28px 38px;
+    position: relative;
+    text-align: center;
+    border: 1px solid #e4d9d0;
+    box-shadow: 7px 9px 0 #cfc2d0;
+    transform: rotate(-1deg);
+}
+
+.opening-card::before {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 25px;
+    background: #d9c5d6;
+    opacity: 0.8;
+    top: -12px;
+    left: 38%;
+    transform: rotate(-4deg);
+}
+
+.tiny-label {
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.opening-card h1 {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(48px, 10vw, 66px);
+    color: var(--dark-purple);
+    margin: 8px 0;
+    line-height: 1;
+}
+
+.opening-card p {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 22px;
+    margin: 18px 0 25px;
+}
+
+.doodle {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.button-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 65px;
+    position: relative;
+}
+
+.choice {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 27px;
+    font-size: 17px;
+    box-shadow: 3px 4px 0 rgba(0,0,0,0.12);
+    transition: transform 0.15s ease;
+}
+
+.choice:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+#yesBtn {
+    background: #d9c6e2;
+    color: #493751;
+}
+
+#noBtn {
+    background: #f0dce2;
+    color: #65495a;
+    z-index: 9999;
+}
+
+.button-placeholder {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+#tease {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: var(--purple);
+    min-height: 30px;
+    margin-top: 14px;
+}
+
+/* PURPLE HYACINTHS */
+
+.flower {
+    position: absolute;
+    width: 75px;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.flower-one {
+    top: 13px;
+    right: 12px;
+    transform: rotate(12deg);
+}
+
+.flower-two {
+    bottom: 8px;
+    left: 9px;
+    width: 60px;
+    transform: rotate(-17deg);
+}
+
+/* LETTER PAGE */
+
+#letter {
+    display: none;
+    padding: 35px 15px 70px;
+}
+
+#letter.show {
+    display: block;
+}
+
+.letter-wrapper {
+    max-width: 760px;
+    margin: auto;
+}
+
+.letter-heading {
+    text-align: center;
+    margin: 12px 0 35px;
+}
+
+.letter-heading small {
+    font-family: 'Caveat', cursive;
+    color: var(--purple);
+    font-size: 22px;
+}
+
+.letter-heading h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(42px, 8vw, 60px);
+    color: var(--dark-purple);
+    margin: 4px 0;
+}
+
+/* SCRAPBOOK PAPER */
+
+.paper {
+    background: var(--paper);
+    padding: 32px clamp(22px, 6vw, 48px);
+    margin: 27px 0;
+    position: relative;
+    border: 1px solid #e7ddd4;
+    box-shadow: 5px 6px 0 #cfc3d1;
+}
+
+.paper:nth-of-type(odd) {
+    transform: rotate(0.5deg);
+}
+
+.paper:nth-of-type(even) {
+    transform: rotate(-0.6deg);
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 20px;
+    background: var(--tape);
+    opacity: 0.75;
+    top: -10px;
+    left: 40px;
+    transform: rotate(-5deg);
+}
+
+.paper h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--purple);
+    margin: 0 0 15px;
+}
+
+.paper p {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 21px;
+    line-height: 1.65;
+    margin: 12px 0;
+}
+
+.bangla {
+    color: #765d83;
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 20px 5px;
+    padding: 3px 0 3px 13px;
+    border-left: 3px solid #cbb7d6;
+}
+
+.handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--dark-purple);
+    line-height: 1.55;
+    text-align: center;
+    margin: 24px 0;
+}
+
+.sticker {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    font-size: 25px;
+    transform: rotate(12deg);
+}
+
+.small-note {
+    display: inline-block;
+    background: #eee2ef;
+    padding: 8px 15px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    transform: rotate(-2deg);
+    margin-top: 12px;
+}
+
+.end-note {
+    text-align: center;
+    padding: 30px 10px;
+    font-family: 'Caveat', cursive;
+    color: var(--dark-purple);
+    font-size: 26px;
+}
+
+.end-note p {
+    margin: 10px;
+}
+
+/* READING PROGRESS */
+
+.progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    z-index: 10000;
+    background: transparent;
+}
+
+#progress {
+    height: 5px;
+    width: 0%;
+    background: #9275a2;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .opening-card {
+        padding: 38px 18px;
+    }
+
+    .paper {
+        padding: 28px 22px;
+    }
+
+    .paper p {
+        font-size: 19px;
+    }
+
+    .bangla {
+        font-size: 23px;
+    }
+
+    .flower {
+        width: 55px;
+    }
+
+    .flower-two {
+        width: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+
+<!-- OPENING PAGE -->
+
+<section id="home">
+
+    <div class="opening-card">
+
+        <svg class="flower flower-one"
+             viewBox="0 0 100 150"
+             fill="none">
+
+            <path d="M48 55 C49 90 45 115 34 140"
+                  stroke="#78865f"
+                  stroke-width="3"/>
+
+            <path d="M39 105 Q12 85 13 118 Q31 126 39 105Z"
+                  fill="#a4b28b"/>
+
+            <path d="M45 122 Q68 99 77 125 Q61 139 45 122Z"
+                  fill="#a4b28b"/>
+
+            <g fill="#9a78ad">
+                <ellipse cx="48" cy="20" rx="9" ry="13"/>
+                <ellipse cx="34" cy="32" rx="9" ry="12"/>
+                <ellipse cx="61" cy="33" rx="9" ry="12"/>
+                <ellipse cx="46" cy="43" rx="10" ry="12"/>
+                <ellipse cx="28" cy="49" rx="8" ry="11"/>
+                <ellipse cx="63" cy="52" rx="9" ry="11"/>
+                <ellipse cx="45" cy="62" rx="9" ry="11"/>
+            </g>
+
+        </svg>
+
+        <div class="tiny-label">
+            a very important message for...
+        </div>
+
+        <h1>Oye Rosogolla!</h1>
+
+        <div class="doodle">
+            ✿ 𓍢ִ໋🌷͙֒ ✿
+        </div>
+
+        <p>
+            Ek chhoti si baat kehni thi... sunegi?
+        </p>
+
+        <div class="button-area">
+
+            <button
+                class="choice"
+                id="yesBtn"
+                onclick="openLetter()">
+                Haan, bolo!
+            </button>
+
+            <button class="choice" id="noBtn">
+                Nahi
+            </button>
+
+        </div>
+
+        <div id="tease"></div>
+
+        <svg class="flower flower-two"
+             viewBox="0 0 100 150"
+             fill="none">
+
+            <path d="M48 55 C49 90 45 115 34 140"
+                  stroke="#78865f"
+                  stroke-width="3"/>
+
+            <path d="M39 105 Q12 85 13 118 Q31 126 39 105Z"
+                  fill="#a4b28b"/>
+
+            <g fill="#ad8cbd">
+                <ellipse cx="48" cy="20" rx="9" ry="13"/>
+                <ellipse cx="34" cy="32" rx="9" ry="12"/>
+                <ellipse cx="61" cy="33" rx="9" ry="12"/>
+                <ellipse cx="46" cy="46" rx="10" ry="12"/>
+                <ellipse cx="28" cy="53" rx="8" ry="11"/>
+                <ellipse cx="63" cy="56" rx="9" ry="11"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+</section>
+
+
+<!-- LETTER PAGE -->
+
+<section id="letter">
+
+    <div class="letter-wrapper">
+
+        <div class="letter-heading">
+            <small>achha, ebar shono...</small>
+            <h1>Ek baat kehni thi ♡</h1>
+        </div>
+
+
+        <!-- PART 1 -->
+
+        <article class="paper">
+
+            <span class="sticker">✿</span>
+
+            <h2>1. Shuruaat...</h2>
+
+            <p>
+                Jani na kotha theke shuru korbo.
+                Kichhu din dhore mone hochhe,
+                amader moddhe shob kichhu ager moto nei.
+            </p>
+
+            <p>
+                Pata nahi main galat samajh raha hoon ya nahi,
+                lekin tumhari taraf se thodi si doori mehsoos hui.
+                Aur sach kahun toh mujhe samajh nahi aaya
+                ki aisa kyun ho raha hai.
+            </p>
+
+            <div class="bangla">
+                Hoyto ami bhul bujchhi,
+                kintu tomar byabohare ektu durotto mone hochhe.
+                Ki hoyeche, sheta ami shotti bujhte parchhi na.
+            </div>
+
+            <p>
+                Main nahi jaanta ki mujhse kuch hua hai ya nahi.
+                Shayad koi baat meri nazar se reh gayi ho.
+                Bas isi liye tumse ye sab kehna tha.
+            </p>
+
+            <p>
+                Kichhu ekta bodle geche mone hochhe,
+                kintu ki bodleche sheta bujhte parchhi na.
+            </p>
+
+        </article>
+
+
+        <!-- PART 2 -->
+
+        <article class="paper">
+
+            <span class="sticker">♡</span>
+
+            <h2>2. Dil se...</h2>
+
+            <p>
+                Amar kono kothay, byabohare, ba kono bhule
+                jodi tomar mon kharap hoye thake,
+                tahole amake khoma kore dio.
+            </p>
+
+            <p>
+                Agar meri kisi baat se, mere kisi behaviour se,
+                ya anjaane mein ki gayi kisi harkat se tumhe
+                bura laga ho, toh I'm genuinely sorry.
+            </p>
+
+            <div class="bangla">
+                Ami ichhe kore kokhono tomake koshto dite chaini.
+                Hoyto shob kotha thik bhabe bolte parini,
+                ba tomar moner kotha bujhte parini.
+                Tar jonno amar shotti kharap lagchhe.
+            </div>
+
+            <p>
+                Tumhe abhi sab kuch batana zaroori nahi hai.
+                Jab tumhara mann ho, tab keh dena.
+                Main bas itna chahta hoon ki tumhe pata rahe
+                ki tumhari dosti mere liye maayne rakhti hai.
+            </p>
+
+            <div class="handwritten">
+                Ami shotti dukkhito.<br>
+                Amake maf kore dio. ♡
+            </div>
+
+            <p>
+                Ar jodi amar kono bhul hoye thake,
+                ami sheta bujhte chai.
+            </p>
+
+        </article>
+
+
+        <!-- PART 3 -->
+
+        <article class="paper">
+
+            <span class="sticker">𓍢ִ໋✧</span>
+
+            <h2>3. Kichhu kotha...</h2>
+
+            <p>
+                Bujhte parchhi, shob shomoy shob kotha bola jay na.
+                Kabhi kabhi kuch baatein samajh nahi aati,
+                aur kuch khamoshiyan bhi sawaal ban jaati hain.
+            </p>
+
+            <div class="bangla">
+                Chup thaklei shob shomporko shesh hoye jay na,
+                dure thaklei keu por hoye jay na.
+                Kichhu bondhutto kotha kom holeo,
+                moner ekta kone theke jay.
+            </div>
+
+            <div class="handwritten">
+                Khamoshiyon ko hamesha faasla mat samajhna,<br>
+                Har chup rehne wale ko khafa mat samajhna.<br>
+                Kabhi alfaaz kam pad jaayein toh bhi,<br>
+                Dosti ko kam mat samajhna.
+            </div>
+
+            <p>
+                Main bas nahi chahta ki koi anjaani si baat
+                humari dosti ke beech reh jaaye.
+                Aur agar tumhe thoda waqt chahiye,
+                toh woh bhi bilkul theek hai.
+            </p>
+
+            <div class="bangla">
+                Shob kichhur uttor ekhoni pete hobe,
+                emon kono kotha nei.
+                Kichhu kothake shomoy dewao dorkar.
+            </div>
+
+            <p>
+                Karon kichhu bondhutto amar kachhe
+                shotti onek daami.
+            </p>
+
+        </article>
+
+
+        <!-- PART 4 -->
+
+        <article class="paper">
+
+            <span class="sticker">☁</span>
+
+            <h2>4. Bas aakhir mein...</h2>
+
+            <p>
+                Tomar opor kono chap dite chai na.
+                Ye sab likhne ka maksad tumse turant koi jawaab
+                lena bhi nahi hai.
+            </p>
+
+            <p>
+                Bas mann mein tha, toh keh diya.
+                Jab tumhara mann ho, mujhse baat kar lena.
+                Aur agar abhi nahi bhi karna, toh koi baat nahi.
+            </p>
+
+            <div class="bangla">
+                Jokhon tomar mon chaibe, tokhon kotha bolo.
+                Ekhon na chaileo kono oshubidha nei.
+                Ami bujhte parbo.
+            </div>
+
+            <p>
+                Tumhari dosti mere liye khaas hai, Rosogolla.
+                Aur main nahi chahta ki tumhe kabhi lage
+                ki tumhari baatein ya tumhari feelings
+                mere liye matter nahi karti.
+            </p>
+
+            <div class="handwritten">
+                Tomar bondhutto amar kachhe onek daami. ♡
+            </div>
+
+            <p>
+                Ar ekta kotha, nijeke niye beshi chinta koro na.
+                Bhalo theko, ar nijer kheyal rekho.
+            </p>
+
+            <div class="small-note">
+                Bas itna hi kehna tha. ♡
+            </div>
+
+        </article>
+
+
+        <!-- ENDING -->
+
+        <div class="end-note">
+
+            <p>Ar haan, bhalo theko.</p>
+
+            <p>Nijer kheyal rekho, Rosogolla.</p>
+
+            <p>Asha kori shob thik hoye jabe. ♡</p>
+
+            <p style="font-size: 20px; margin-top: 28px;">
+                — tomar ek bondhu
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* RUNAWAY NAHI BUTTON */
+
+const noBtn = document.getElementById("noBtn");
+const tease = document.getElementById("tease");
+
+const playfulLines = [
+    "Achha baba, pehle sun toh lo! 😭",
+    "Arrey, ek minute toh ruko!",
+    "Itni bhi kya jaldi hai? 😭",
+    "Bas do minute, please!",
+    "Arey yaar, sun bhi lo!"
+];
+
+let lineIndex = 0;
+let hasEscaped = false;
+
+function moveNoButton() {
+
+    if (!hasEscaped) {
+
+        const originalRect = noBtn.getBoundingClientRect();
+
+        const placeholder = document.createElement("span");
+
+        placeholder.className = "button-placeholder";
+        placeholder.style.width = originalRect.width + "px";
+        placeholder.style.height = originalRect.height + "px";
+        placeholder.setAttribute("aria-hidden", "true");
+
+        noBtn.parentElement.insertBefore(
+            placeholder,
+            noBtn
+        );
+
+        document.body.appendChild(noBtn);
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = originalRect.left + "px";
+        noBtn.style.top = originalRect.top + "px";
+        noBtn.style.zIndex = "9999";
+
+        hasEscaped = true;
+    }
+
+    const rect = noBtn.getBoundingClientRect();
+    const padding = 15;
+
+    const maxX = Math.max(
+        padding,
+        window.innerWidth - rect.width - padding
+    );
+
+    const maxY = Math.max(
+        padding,
+        window.innerHeight - rect.height - padding
+    );
+
+    const randomX =
+        padding + Math.random() * (maxX - padding);
+
+    const randomY =
+        padding + Math.random() * (maxY - padding);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    tease.textContent = playfulLines[lineIndex];
+
+    lineIndex = (lineIndex + 1) % playfulLines.length;
+}
+
+
+/* Desktop movement */
+
+noBtn.addEventListener("pointerenter", (event) => {
+
+    if (event.pointerType === "mouse") {
+        moveNoButton();
+    }
+
+});
+
+
+/* Mobile movement */
+
+noBtn.addEventListener("pointerdown", (event) => {
+
+    if (event.pointerType === "touch") {
+        event.preventDefault();
+        moveNoButton();
+    }
+
+});
+
+
+/* Click fallback */
+
+noBtn.addEventListener("click", (event) => {
+
+    event.preventDefault();
+    moveNoButton();
+
+});
+
+
+/* OPEN LETTER */
+
+function openLetter() {
+
+    // First, completely hide the runaway button.
+    noBtn.style.display = "none";
+
+    // Hide the opening page.
+    document.getElementById("home").style.display = "none";
+
+    // Reveal the letter.
+    const letter = document.getElementById("letter");
+    letter.classList.add("show");
+
+    // Start the letter from the top.
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* READING PROGRESS BAR */
+
+window.addEventListener("scroll", () => {
+
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+    document.getElementById("progress").style.width =
+        progress + "%";
+
+});
+
+</script>
+
+</body>
+</html>
